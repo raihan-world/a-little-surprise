@@ -1,74 +1,408 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce8f0">
+<title>A Little Surprise for Juriii</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Georgia,serif;
+background:linear-gradient(145deg,#fff5f8,#f1eaff,#fff0f5);
+color:#68445c;min-height:100vh;overflow-x:hidden
+}
+.hero{
+min-height:100vh;display:flex;justify-content:center;
+align-items:center;text-align:center;padding:25px;position:relative
+}
+.glow{
+position:absolute;width:280px;height:280px;border-radius:50%;
+background:#f6c8df;filter:blur(85px);opacity:.55
+}
+.content{position:relative;max-width:480px;width:100%;z-index:2}
+.small{letter-spacing:4px;font:11px Arial,sans-serif;color:#b17a9d;margin-bottom:25px}
+h1{font-size:clamp(35px,9vw,54px);line-height:1.2;color:#a65c86;font-weight:normal}
+.subtitle{margin:20px 0 30px;font:15px Arial,sans-serif;line-height:1.8;color:#886b80}
+button{
+border:none;padding:14px 25px;border-radius:35px;
+background:linear-gradient(120deg,#e9a9c9,#c8a8e8);
+color:white;font-size:14px;cursor:pointer;
+box-shadow:0 8px 25px #dba9cc55;transition:.3s
+}
+button:active{transform:scale(.96)}
+section{padding:80px 22px;text-align:center;position:relative}
+.section-title{font-size:32px;font-weight:normal;color:#a65c86;margin-bottom:18px}
+.description{
+font:14px Arial,sans-serif;line-height:1.9;color:#886b80;
+max-width:420px;margin:0 auto 28px
+}
+.flower{font-size:75px;display:block;margin:25px auto;transition:transform .7s}
+.flower.bloom{transform:scale(1.35) rotate(12deg)}
+.card{
+background:#ffffffa8;border:1px solid white;border-radius:24px;
+padding:30px 23px;max-width:430px;margin:25px auto;
+box-shadow:0 12px 45px #b78ca51c;backdrop-filter:blur(12px)
+}
+.letter{display:none;animation:appear .8s ease;font:15px Arial,sans-serif;line-height:2;color:#79556f}
+.letter.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.petal{position:fixed;top:-30px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(550deg);opacity:0}}
+.game-area{
+max-width:480px;margin:30px auto;padding:25px 18px;border-radius:28px;
+background:linear-gradient(145deg,#fce2ef,#eee5ff);box-shadow:0 12px 40px #b78ca526
+}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:330px;margin:25px auto}
+.heart-tile{height:75px;border-radius:19px;background:#ffffffb8;color:#c77da5;font-size:27px;padding:0}
+.heart-tile.found{background:#f8cce0;color:#a65c86;cursor:default;box-shadow:inset 0 0 0 2px #e9a9c9}
+#gameStatus{font:14px Arial,sans-serif;color:#886b80;line-height:1.8}
+#rewards{display:none;animation:appear 1s ease}
+.gift-card{
+max-width:430px;margin:25px auto;padding:30px 22px;
+background:#ffffffbd;border:1px solid white;border-radius:25px;
+box-shadow:0 12px 40px #b78ca51c
+}
+.gift-icon{font-size:65px;margin:10px}
+.gift-card h3{color:#a65c86;font-size:24px;font-weight:normal;margin:10px 0}
+.gift-card p{font:14px Arial,sans-serif;color:#886b80;line-height:1.9;margin:12px auto 20px}
+.song-btn{
+display:inline-block;text-decoration:none;border:none;padding:13px 22px;
+border-radius:30px;background:linear-gradient(120deg,#e9a9c9,#c8a8e8);
+color:white;font:14px Arial,sans-serif;box-shadow:0 8px 25px #dba9cc55;cursor:pointer
+}
+.chocolate-box{font-size:85px;cursor:pointer;margin:20px auto;transition:.4s}
+.chocolate-box:active{transform:scale(1.15)}
+#chocolateMessage,#momoMessage{display:none;font:15px Arial,sans-serif;line-height:2;color:#79556f;animation:appear .8s ease}
+.ride-scene{
+max-width:450px;margin:25px auto;border-radius:25px;overflow:hidden;
+background:linear-gradient(180deg,#f6d5e4,#f7e8e9 65%,#d8c7dd);
+box-shadow:0 12px 35px #b78ca526
+}
+.ride-image{width:100%;height:auto;display:block;object-fit:cover}
+.ride-caption{font:14px Arial,sans-serif;line-height:1.9;color:#79556f;padding:20px 15px 24px}
+.music-note{font-size:35px;margin:12px;animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#musicPermission{
+position:fixed;z-index:1000;bottom:16px;left:50%;
+transform:translateX(-50%);width:max-content;max-width:94%;text-align:center
+}
+#musicPermission button{padding:13px 21px;white-space:nowrap}
+#musicPlayer{
+position:fixed;z-index:999;bottom:12px;right:12px;
+width:180px;height:105px;overflow:hidden;border-radius:13px;
+box-shadow:0 5px 22px #79556f40;background:#fce8f0
+}
+#songFrame{width:180px;height:105px;border:0;display:block}
+footer{padding:35px 15px;text-align:center;font:12px Arial,sans-serif;color:#ad829d}
+@media(max-width:360px){.game-grid{gap:8px}.heart-tile{height:65px}}
+</style>
+</head>
+
+<body>
+
+<div id="musicPermission">
+<button onclick="startMusic()">🎵 Enter with Music</button>
+</div>
+
+<div id="musicPlayer">
+<div id="songFrame"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="glow"></div>
+<div class="content">
+<div class="small">A LITTLE SOMETHING FOR YOU</div>
+<h1>Hey, Juriii! 🌷</h1>
+<p class="subtitle">
+Aaj koi special occasion nahi hai...<br>
+Bas tumhare liye ek chhota sa surprise hai.
+</p>
+<button onclick="goTo('garden')">Open Your Surprise ✨</button>
+</div>
+</div>
+
+<!-- GARDEN -->
+<section id="garden">
+<div class="small">A LITTLE GARDEN</div>
+<h2 class="section-title">Just for You 🌸</h2>
+<p class="description">
+Kuch beautiful cheezein bina kisi reason ke bhi
+kisi ke din ko special bana sakti hain.
+</p>
+<span class="flower" id="flower">🌷</span>
+<button onclick="bloomFlower()">Make a Flower Bloom 🌸</button>
+<div style="margin-top:35px">
+<button class="song-btn" onclick="playSong('mt9xg0mmt28')">🌷 Play Rose Song</button>
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+<div class="small">A LITTLE NOTE</div>
+<h2 class="section-title">Something to Say 💌</h2>
+<div class="card">
+<p class="description">Ek chhoti si baat hai...</p>
+<button id="letterBtn" onclick="openLetter()">Open Your Letter 💗</button>
+<div class="letter" id="message">
+Dear Juriii, 🌷<br><br>
+Pata nahi tumhe ye surprise kaisa lagega,
+but ise banane ka reason simple hai.<br><br>
+You deserve happiness, smiles and
+beautiful moments.<br><br>
+Thank you for being a part of some
+lovely memories.<br><br>
+Hamesha khush rehna aur smile karte rehna! ♡<br><br>
+<b>— From Raihan</b>
+</div>
+</div>
+</section>
+
+<!-- SECRET NOTE -->
+<section id="secretNote">
+<div class="small">JUST BETWEEN THE LINES</div>
+<h2 class="section-title">A Secret Note 🤫💌</h2>
+<p class="description">Ek chhoti si secret baat chhupi hai yahan...</p>
+<div class="card">
+<div style="font-size:55px">🗝️</div>
+<p class="description">Ready to discover it?</p>
+<button id="secretNoteBtn" onclick="openSecretNote()">Unlock Secret Note ✨</button>
+<div class="letter" id="secretNoteMessage">
+Dear Juriii, 💗<br><br>
+Some little moments become beautiful memories
+without us even realizing it.<br><br>
+This is just a small reminder:
+you deserve lots of happiness, laughter
+and lovely surprises.<br><br>
+Keep smiling! 🌷<br><br>
+<b>— A little secret from Raihan</b>
+</div>
+</div>
+</section>
+
+<!-- SECRET GAME -->
+<section id="secretGame">
+<div class="small">A LITTLE SECRET</div>
+<h2 class="section-title">Find the Hidden Hearts 💗</h2>
+<p class="description">
+Is garden mein 5 secret hearts chhupe hain.
+Unhe dhoondho aur apna surprise unlock karo!
+</p>
+<div class="game-area">
+<div style="font-size:34px;margin-bottom:15px">🌷 🌸 🦋</div>
+<p id="gameStatus">Find all 5 hearts to unlock your surprise!</p>
+<div class="game-grid" id="gameGrid">
+<button class="heart-tile" onclick="findHeart(this)">🌼</button>
+<button class="heart-tile" onclick="findHeart(this)">🦋</button>
+<button class="heart-tile" onclick="findHeart(this)">🌸</button>
+<button class="heart-tile" onclick="findHeart(this)">🌷</button>
+<button class="heart-tile" onclick="findHeart(this)">✨</button>
+<button class="heart-tile" onclick="findHeart(this)">🍃</button>
+<button class="heart-tile" onclick="findHeart(this)">🌺</button>
+<button class="heart-tile" onclick="findHeart(this)">💫</button>
+<button class="heart-tile" onclick="findHeart(this)">🌻</button>
+</div>
+<div style="font:12px Arial,sans-serif;color:#a17b96">
+Hearts found: <span id="heartCount">0</span> / 5
+</div>
+</div>
+
+<div id="rewards">
+<h2 class="section-title">You Found Them! 🎉</h2>
+<p class="description">Every hidden heart had a little surprise waiting for you.</p>
+
+<!-- CHOCOLATE -->
+<div class="gift-card" id="chocolateGift">
+<div class="gift-icon">🍫</div>
+<h3>A Sweet Little Gift</h3>
+<p>A little chocolate to make your day sweeter. You deserve happiness and lots of smiles! 💗</p>
+<div class="chocolate-box" onclick="openChocolate()" id="chocoBox">🎁</div>
+<button onclick="openChocolate()">Open Chocolate Box 🍫</button>
+<div id="chocolateMessage">
+<br>Surpriseee! 🍫💗<br>
+Sending you a box full of sweetness and good wishes!<br><br>
+<b>Stay happy, Juriii! ♡</b>
+</div>
+<br><br>
+<button class="song-btn" onclick="playSong('HDVw7Y6uAws')">🍫 Play Chocolate Song</button>
+</div>
+
+<!-- MOMO SURPRISE -->
+<div class="gift-card" id="momoGift">
+<div class="gift-icon">🥟</div>
+<h3>A Little Momo Date</h3>
+<p>Ek chhota sa momo surprise tumhare liye! 💗</p>
+<div style="font-size:75px;margin:20px">🥟🥟🥟</div>
+<button onclick="openMomo()">Tap for a Surprise 🥢</button>
+<div id="momoMessage">
+<br>
+Surpriseee! 🥟💗<br>
+Ek din momos khane chalenge...<br>
+Tumhari favourite chutney ke saath!<br><br>
+<b>Good food, good mood! ♡</b>
+</div>
+</div>
+
+<!-- RIDE -->
+<div class="gift-card" id="rideGift">
+<div class="gift-icon">🛵</div>
+<h3>One Little Ride</h3>
+<div class="ride-scene">
+<img class="ride-image"
+src="https://raw.githubusercontent.com/raihan-world/a-little-surprise/main/file_0000000057e89211a0971778a1563ac0.png"
+alt="A little scooter ride"
+onerror="this.style.display='none';document.getElementById('rideFallback').style.display='block';">
+<div id="rideFallback" style="display:none;padding:35px 15px">
+<div style="font-size:65px">🛵</div>
+<p>Ek ride, main aur tum… 🌅</p>
+</div>
+<div class="ride-caption">
+Ek ride, main aur tum… 🛵❤️<br>
+Na koi jaldi, na koi destination…<br>
+Bas tumhara saath aur kuch beautiful memories. 🌅
+</div>
+</div>
+<button class="song-btn" onclick="playSong('cs1e0fRyI18')">🛵 Play Ride Song</button>
+</div>
+
+<!-- FINAL GIFT -->
+<div class="gift-card" id="finalGift">
+<div class="gift-icon">🎀</div>
+<h3>One Last Surprise</h3>
+<p>Some bonds are beyond the game. Some memories stay special forever. ♡</p>
+<button onclick="openFinalGift()">Open Final Gift 🎁</button>
+<div id="finalMessage" style="display:none;font:15px Arial,sans-serif;line-height:2;margin-top:22px;color:#79556f">
+Dear Juriii,<br><br>
+This little website was made just to bring a smile to your face.<br><br>
+I hope your days are filled with happiness,
+beautiful memories and lovely surprises.<br><br>
+Keep smiling! 🌷💗<br><br>
+<b>— From Raihan</b>
+</div>
+<br><br>
+<button class="song-btn" onclick="playSong('ElZfdU54Cp8')">🎁 Play Final Song</button>
+</div>
+</div>
+</section>
+
+<!-- MUSIC CORNER -->
+<section id="music">
+<div class="small">A LITTLE MUSIC</div>
+<h2 class="section-title">Songs for Every Gift 🎶</h2>
+<p class="description">Har gift ke saath ek alag feeling, aur har feeling ke liye ek special song. 💗</p>
+<div class="card">
+<div class="music-note">🎵</div>
+<h3 style="font-weight:normal;color:#a65c86;margin-bottom:15px">Your Little Music Corner</h3>
+<p class="description">🌷 Rose — Tum Se Hi</p>
+<button class="song-btn" onclick="playSong('mt9xg0mmt28')">Play Song</button>
+<hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
+<p class="description">🍫 Chocolate — Raabta</p>
+<button class="song-btn" onclick="playSong('zlt38OOqwDc')">Play Song</button>
+<hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
+<p class="description">🛵 Ride — Hawayein</p>
+<button class="song-btn" onclick="playSong('cs1e0fRyI18')">Play Song</button>
+<hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
+<p class="description">🎁 Final Gift — Apna Bana Le</p>
+<button class="song-btn" onclick="playSong('ElZfdU54Cp8')">Play Song</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+<div class="small">ONE LAST THING</div>
+<h2 class="section-title">Just Because<br>You're Special ♡</h2>
+<p class="description">
+No birthday, no occasion, no special date.<br>
+Bas ek little surprise, just for you. 🌷
+</p>
+<button onclick="goTo('home')">Back to Beginning ↑</button>
+</section>
+
+<footer>
+Made with care ♡<br>
+A Little Surprise for Juriii
+</footer>
+
+<script>
 function goTo(id){
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
 function bloomFlower(){
-  const flower=document.getElementById("flower");
-  flower.classList.toggle("bloom");
-  flower.textContent=flower.classList.contains("bloom")?"💐":"🌷";
-  petals();
+const flower=document.getElementById("flower");
+flower.classList.toggle("bloom");
+flower.textContent=flower.classList.contains("bloom")?"💐":"🌷";
+petals();
 }
 
 function openLetter(){
-  document.getElementById("message").classList.add("show");
-  document.getElementById("letterBtn").style.display="none";
-  petals();
+document.getElementById("message").classList.add("show");
+document.getElementById("letterBtn").style.display="none";
+petals();
+}
+
+function openSecretNote(){
+document.getElementById("secretNoteMessage").classList.add("show");
+document.getElementById("secretNoteBtn").style.display="none";
+petals();
 }
 
 function petals(){
-  const symbols=["🌸","🌷","💗","✿","✨"];
-  for(let i=0;i<18;i++){
-    const p=document.createElement("div");
-    p.className="petal";
-    p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    p.style.left=Math.random()*100+"vw";
-    p.style.animationDuration=(4+Math.random()*4)+"s";
-    p.style.fontSize=(14+Math.random()*15)+"px";
-    document.body.appendChild(p);
-    setTimeout(()=>p.remove(),8500);
-  }
+const symbols=["🌸","🌷","💗","✿","✨"];
+for(let i=0;i<18;i++){
+const p=document.createElement("div");
+p.className="petal";
+p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(4+Math.random()*4)+"s";
+p.style.fontSize=(14+Math.random()*15)+"px";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),8500);
+}
 }
 
 /* SECRET HEART GAME */
 let foundHearts=0;
-
 function findHeart(button){
-  if(button.classList.contains("found"))return;
-  button.classList.add("found");
-  button.textContent="💗";
-  button.disabled=true;
-  foundHearts++;
-  document.getElementById("heartCount").textContent=foundHearts;
-
-  const status=document.getElementById("gameStatus");
-  if(foundHearts<5)status.textContent="Yay! You found a heart! Keep going 💗";
-
-  petals();
-
-  if(foundHearts===5){
-    status.textContent="All hearts found! Your gifts are unlocked! 🎁";
-    document.getElementById("rewards").style.display="block";
-    setTimeout(()=>{
-      document.getElementById("rewards").scrollIntoView({
-        behavior:"smooth",block:"start"
-      });
-    },700);
-  }
+if(button.classList.contains("found"))return;
+button.classList.add("found");
+button.textContent="💗";
+button.disabled=true;
+foundHearts++;
+document.getElementById("heartCount").textContent=foundHearts;
+const status=document.getElementById("gameStatus");
+if(foundHearts<5)status.textContent="Yay! You found a heart! Keep going 💗";
+petals();
+if(foundHearts===5){
+status.textContent="All hearts found! Your gifts are unlocked! 🎁";
+document.getElementById("rewards").style.display="block";
+setTimeout(()=>{
+document.getElementById("rewards").scrollIntoView({behavior:"smooth",block:"start"});
+},700);
+}
 }
 
 function openChocolate(){
-  document.getElementById("chocoBox").textContent="🍫💝";
-  document.getElementById("chocolateMessage").style.display="block";
-  petals();
+document.getElementById("chocoBox").textContent="🍫💝";
+document.getElementById("chocolateMessage").style.display="block";
+petals();
+}
+
+function openMomo(){
+document.getElementById("momoMessage").style.display="block";
+petals();
 }
 
 function openFinalGift(){
-  document.getElementById("finalMessage").style.display="block";
-  petals();
+document.getElementById("finalMessage").style.display="block";
+petals();
 }
 
-/* YOUTUBE MUSIC SYSTEM */
+/* YOUTUBE MUSIC PLAYER */
 let musicStarted=false;
 let player=null;
 let playerReady=false;
@@ -76,104 +410,108 @@ let currentSong="";
 let pendingSong=null;
 
 const songs={
-  rose:{id:"mt9xg0mmt28",start:100},
-  chocolate:{id:"zlt38OOqwDc",start:60},
-  ride:{id:"cs1e0fRyI18",start:0},
-  final:{id:"ElZfdU54Cp8",start:69}
+rose:{id:"mt9xg0mmt28",start:100},
+chocolate:{id:"zlt38OOqwDc",start:60},
+ride:{id:"cs1e0fRyI18",start:0},
+final:{id:"ElZfdU54Cp8",start:69}
 };
 
 function startMusic(){
-  musicStarted=true;
-  document.getElementById("musicPermission").style.display="none";
-  playSong(songs.rose.id,songs.rose.start);
+musicStarted=true;
+document.getElementById("musicPermission").style.display="none";
+playSong(songs.rose.id,songs.rose.start);
 }
 
-function playSong(id,start=0){
-  currentSong=id;
-  pendingSong={id,start};
-
-  if(!musicStarted){
-    musicStarted=true;
-    document.getElementById("musicPermission").style.display="none";
-  }
-
-  if(playerReady){
-    player.loadVideoById({
-      videoId:id,
-      startSeconds:start
-    });
-    pendingSong=null;
-  }
+function playSong(id,start){
+const song=Object.values(songs).find(item=>item.id===id);
+if(song)start=song.start;
+if(start===undefined)start=0;
+currentSong=id;
+pendingSong={id:id,start:start};
+if(!musicStarted){
+musicStarted=true;
+document.getElementById("musicPermission").style.display="none";
+}
+if(playerReady){
+player.loadVideoById({videoId:id,startSeconds:start});
+pendingSong=null;
+}
 }
 
 function onYouTubeIframeAPIReady(){
-  player=new YT.Player("songFrame",{
-    events:{
-      onReady:function(){
-        playerReady=true;
-        if(pendingSong){
-          player.loadVideoById({
-            videoId:pendingSong.id,
-            startSeconds:pendingSong.start
-          });
-          pendingSong=null;
-        }
-      }
-    }
-  });
+player=new YT.Player("songFrame",{
+width:"180",
+height:"105",
+videoId:"",
+playerVars:{playsinline:1,rel:0},
+events:{
+onReady:function(){
+playerReady=true;
+if(pendingSong){
+player.loadVideoById({
+videoId:pendingSong.id,
+startSeconds:pendingSong.start
+});
+pendingSong=null;
+}
+}
+}
+});
 }
 
-/* LOAD YOUTUBE API */
 const ytScript=document.createElement("script");
 ytScript.src="https://www.youtube.com/iframe_api";
 document.head.appendChild(ytScript);
 
 /* AUTOMATIC SCENE MUSIC */
 const sceneSongs={
-  garden:songs.rose,
-  letter:songs.rose,
-  secretGame:songs.chocolate,
-  chocolateGift:songs.chocolate,
-  rideGift:songs.ride,
-  finalGift:songs.final,
-  music:songs.final,
-  final:songs.final
+garden:songs.rose,
+letter:songs.rose,
+secretNote:songs.rose,
+secretGame:songs.chocolate,
+chocolateGift:songs.chocolate,
+momoGift:songs.chocolate,
+rideGift:songs.ride,
+finalGift:songs.final,
+music:songs.final,
+final:songs.final
 };
 
 let visibleScenes={};
 let activeScene="";
 
 const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    visibleScenes[entry.target.id]=entry.isIntersecting
-      ?entry.intersectionRatio:0;
-  });
+entries.forEach(entry=>{
+visibleScenes[entry.target.id]=entry.isIntersecting?entry.intersectionRatio:0;
+});
 
-  let bestScene="";
-  let bestRatio=0;
+let bestScene="";
+let bestRatio=0;
+Object.keys(visibleScenes).forEach(id=>{
+if(visibleScenes[id]>bestRatio){
+bestRatio=visibleScenes[id];
+bestScene=id;
+}
+});
 
-  Object.keys(visibleScenes).forEach(id=>{
-    if(visibleScenes[id]>bestRatio){
-      bestRatio=visibleScenes[id];
-      bestScene=id;
-    }
-  });
+if(!bestScene||bestScene===activeScene)return;
+activeScene=bestScene;
+const song=sceneSongs[bestScene];
 
-  if(!bestScene || bestScene===activeScene)return;
-
-  activeScene=bestScene;
-  const song=sceneSongs[bestScene];
-
-  if(musicStarted && song && song.id!==currentSong){
-    playSong(song.id,song.start);
-  }
+if(musicStarted&&song&&song.id!==currentSong){
+playSong(song.id,song.start);
+}
 },{threshold:[0,0.25,0.4,0.55,0.7]});
 
 [
-  "garden","letter","secretGame",
-  "chocolateGift","rideGift","finalGift",
-  "music","final"
+"garden","letter","secretNote","secretGame",
+"chocolateGift","momoGift","rideGift","finalGift",
+"music","final"
 ].forEach(id=>{
-  const element=document.getElementById(id);
-  if(element)observer.observe(element);
+const element=document.getElementById(id);
+if(element)observer.observe(element);
 });
+</script>
+
+</body>
+</html>
