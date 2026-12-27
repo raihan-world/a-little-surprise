@@ -239,6 +239,7 @@ section{
   color:white;
   font:14px Arial,sans-serif;
   box-shadow:0 8px 25px #dba9cc55;
+  cursor:pointer;
 }
 
 /* CHOCOLATE BOX */
@@ -260,51 +261,29 @@ section{
   animation:appear .8s ease;
 }
 
-/* SCOOTER SCENE */
+/* SCOOTER SCENE - REALISTIC IMAGE */
 
 .ride-scene{
   max-width:450px;
-  min-height:220px;
   margin:25px auto;
   border-radius:25px;
-  padding:30px 15px;
-  background:linear-gradient(180deg,#f6d5e4,#f7e8e9 65%,#d8c7dd);
-  position:relative;
   overflow:hidden;
+  background:linear-gradient(180deg,#f6d5e4,#f7e8e9 65%,#d8c7dd);
   box-shadow:0 12px 35px #b78ca526;
 }
 
-.sun{
-  position:absolute;
-  top:25px;
-  right:40px;
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  background:#ffe1ae;
-  box-shadow:0 0 40px #ffdda9;
-}
-
-.ride-scooter{
-  position:relative;
-  font-size:72px;
-  margin-top:50px;
-  z-index:2;
-  animation:ride 3s ease-in-out infinite;
-}
-
-@keyframes ride{
-  0%,100%{transform:translateX(-8px)}
-  50%{transform:translateX(8px)}
+.ride-image{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
 }
 
 .ride-caption{
-  position:relative;
-  z-index:2;
   font:14px Arial,sans-serif;
   line-height:1.9;
   color:#79556f;
-  margin-top:15px;
+  padding:20px 15px 24px;
 }
 
 /* MUSIC CORNER */
@@ -317,6 +296,44 @@ section{
 
 @keyframes float{
   50%{transform:translateY(-8px)}
+}
+
+/* MUSIC PLAYER */
+
+#musicPermission{
+  position:fixed;
+  z-index:1000;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:94%;
+  text-align:center;
+}
+
+#musicPermission button{
+  padding:13px 21px;
+  white-space:nowrap;
+}
+
+#musicPlayer{
+  position:fixed;
+  z-index:999;
+  bottom:12px;
+  right:12px;
+  width:180px;
+  height:105px;
+  overflow:hidden;
+  border-radius:13px;
+  box-shadow:0 5px 22px #79556f40;
+  background:#fce8f0;
+}
+
+#musicPlayer iframe{
+  width:180px;
+  height:105px;
+  border:0;
+  display:block;
 }
 
 footer{
@@ -334,6 +351,22 @@ footer{
 </head>
 
 <body>
+
+<!-- MUSIC START BUTTON -->
+<div id="musicPermission">
+  <button onclick="startMusic()">🎵 Enter with Music</button>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div id="musicPlayer">
+  <iframe
+    id="songFrame"
+    src=""
+    title="Music player"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
 
 <!-- HERO -->
 <div class="hero" id="home">
@@ -364,9 +397,9 @@ footer{
   <button onclick="bloomFlower()">Make a Flower Bloom 🌸</button>
 
   <div style="margin-top:35px">
-    <a class="song-btn" href="https://www.youtube.com/results?search_query=Tum+Se+Hi+Jab+We+Met+official+song" target="_blank" rel="noopener">
+    <button class="song-btn" onclick="playSong('mt9xg0mmt28')">
       🌷 Play Rose Song
-    </a>
+    </button>
   </div>
 </section>
 
@@ -431,7 +464,7 @@ footer{
     </p>
 
     <!-- CHOCOLATE GIFT -->
-    <div class="gift-card">
+    <div class="gift-card" id="chocolateGift">
       <div class="gift-icon">🍫</div>
       <h3>A Sweet Little Gift</h3>
       <p>
@@ -454,19 +487,28 @@ footer{
       </div>
 
       <br><br>
-      <a class="song-btn" href="https://www.youtube.com/results?search_query=Raabta+Agent+Vinod+official+song" target="_blank" rel="noopener">
+      <button class="song-btn" onclick="playSong('HDVw7Y6uAws')">
         🍫 Play Chocolate Song
-      </a>
+      </button>
     </div>
 
     <!-- SCOOTER RIDE -->
-    <div class="gift-card">
+    <div class="gift-card" id="rideGift">
       <div class="gift-icon">🛵</div>
       <h3>One Little Ride</h3>
 
       <div class="ride-scene">
-        <div class="sun"></div>
-        <div class="ride-scooter">🛵</div>
+        <img
+          class="ride-image"
+          src="https://raw.githubusercontent.com/raihan-world/a-little-surprise/main/file_0000000057e89211a0971778a1563ac0.png"
+          alt="Dreamy realistic 3D scooter ride"
+          onerror="this.style.display='none';document.getElementById('rideFallback').style.display='block';">
+
+        <div id="rideFallback" style="display:none;padding:35px 15px">
+          <div style="font-size:65px">🛵</div>
+          <p>Ek ride, main aur tum… 🌅</p>
+        </div>
+
         <div class="ride-caption">
           Ek ride, main aur tum… ❤️<br>
           Na koi jaldi, na koi destination…<br>
@@ -474,13 +516,13 @@ footer{
         </div>
       </div>
 
-      <a class="song-btn" href="https://www.youtube.com/results?search_query=Hawayein+Jab+Harry+Met+Sejal+official+song" target="_blank" rel="noopener">
+      <button class="song-btn" onclick="playSong('cs1e0fRyI18')">
         🛵 Play Ride Song
-      </a>
+      </button>
     </div>
 
     <!-- FINAL GIFT -->
-    <div class="gift-card">
+    <div class="gift-card" id="finalGift">
       <div class="gift-icon">🎀</div>
       <h3>One Last Surprise</h3>
       <p>
@@ -501,9 +543,9 @@ footer{
       </div>
 
       <br><br>
-      <a class="song-btn" href="https://www.youtube.com/results?search_query=Apna+Bana+Le+Bhediya+official+song" target="_blank" rel="noopener">
+      <button class="song-btn" onclick="playSong('ElZfdU54Cp8')">
         🎁 Play Final Song
-      </a>
+      </button>
     </div>
   </div>
 </section>
@@ -525,22 +567,22 @@ footer{
     </h3>
 
     <p class="description">🌷 Rose — Tum Se Hi</p>
-    <a class="song-btn" href="https://www.youtube.com/results?search_query=Tum+Se+Hi+Jab+We+Met" target="_blank" rel="noopener">Play Song</a>
+    <button class="song-btn" onclick="playSong('mt9xg0mmt28')">Play Song</button>
 
     <hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
 
     <p class="description">🍫 Chocolate — Raabta</p>
-    <a class="song-btn" href="https://www.youtube.com/results?search_query=Raabta+Agent+Vinod" target="_blank" rel="noopener">Play Song</a>
+    <button class="song-btn" onclick="playSong('HDVw7Y6uAws')">Play Song</button>
 
     <hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
 
     <p class="description">🛵 Ride — Hawayein</p>
-    <a class="song-btn" href="https://www.youtube.com/results?search_query=Hawayein+Jab+Harry+Met+Sejal" target="_blank" rel="noopener">Play Song</a>
+    <button class="song-btn" onclick="playSong('cs1e0fRyI18')">Play Song</button>
 
     <hr style="border:0;border-top:1px solid #edd6e5;margin:25px">
 
     <p class="description">🎁 Final Gift — Apna Bana Le</p>
-    <a class="song-btn" href="https://www.youtube.com/results?search_query=Apna+Bana+Le+Bhediya" target="_blank" rel="noopener">Play Song</a>
+    <button class="song-btn" onclick="playSong('ElZfdU54Cp8')">Play Song</button>
   </div>
 </section>
 
@@ -643,6 +685,77 @@ function openFinalGift(){
   document.getElementById("finalMessage").style.display="block";
   petals();
 }
+
+/* MUSIC SYSTEM */
+
+let musicStarted=false;
+let currentSong="";
+
+const songForSection={
+  garden:"mt9xg0mmt28",
+  letter:"mt9xg0mmt28",
+  secretGame:"HDVw7Y6uAws",
+  chocolateGift:"HDVw7Y6uAws",
+  rideGift:"cs1e0fRyI18",
+  finalGift:"ElZfdU54Cp8",
+  music:"ElZfdU54Cp8",
+  final:"ElZfdU54Cp8"
+};
+
+function playSong(songId){
+  if(!songId) return;
+
+  currentSong=songId;
+
+  document.getElementById("songFrame").src=
+    "https://www.youtube.com/embed/"+songId+
+    "?autoplay=1&rel=0";
+
+  musicStarted=true;
+  document.getElementById("musicPermission").style.display="none";
+}
+
+function startMusic(){
+  musicStarted=true;
+  document.getElementById("musicPermission").style.display="none";
+  playSong("mt9xg0mmt28");
+}
+
+function playSectionSong(sectionId){
+  if(!musicStarted) return;
+
+  const song=songForSection[sectionId];
+
+  if(song && song!==currentSong){
+    playSong(song);
+  }
+}
+
+/* AUTOMATIC SONG SWITCHING */
+
+const musicObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      playSectionSong(entry.target.id);
+    }
+  });
+},{threshold:0.55});
+
+[
+  "garden",
+  "letter",
+  "secretGame",
+  "chocolateGift",
+  "rideGift",
+  "finalGift",
+  "music",
+  "final"
+].forEach(id=>{
+  const element=document.getElementById(id);
+  if(element){
+    musicObserver.observe(element);
+  }
+});
 </script>
 
 </body>
